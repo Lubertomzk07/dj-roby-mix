@@ -1,0 +1,134 @@
+name: Build
+
+# Compila o DJ ROBY MIX no GitHub Actions (windows-latest, csc.exe do
+# .NET Framework). Em tag v*, publica a release. A assinatura gratuita
+# via SignPath Foundation fica DESLIGADA ate o projeto ser aprovado:
+# para ligar, basta definir a variavel SIGNPATH_ORG_ID do repositorio
+# (Settings > Secrets and variables > Actions > Variables) e o secret
+# SIGNPATH_API_TOKEN. Ver CODE_SIGNING.md.
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Compilar (Windows)
+    runs-on: windows-latest
+    outputs:
+      artifact-id: ${{ steps.upload-unsigned-artifact.outputs.artifact-id }}
+    steps:
+      - name: Baixar o codigo
+        uses: actions/checkout@v4
+
+      - name: Compilar com o csc.exe do .NET Framework
+        shell: pwsh
+        run: |
+          $csc = "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
+          if (-not (Test-Path $csc)) {
+            $csc = "$env:WINDIR\Microsoft.NET\Framework\v4.0.30319\csc.exe"
+          }
+          if (-not (Test-Path $csc)) { throw "csc.exe do .NET Framework nao encontrado" }
+          New-Item -ItemType Directory -Force dist | Out-Null
+          & $csc /target:winexe /platform:anycpu /optimize+ /out:dist\DJ-ROBY-MIX.exe `
+            /win32icon:icone-roby-dj-mix.ico `
+            /r:System.dll /r:System.Drawing.dll /r:System.Windows.Forms.dll /r:Microsoft.CSharp.dll `
+            /resource:assets\logo.png,logo.png /resource:assets\capa.jpg,capa.jpg `
+            /resource:assets\banner.jpg,banner.jpg /resource:assets\logo-app.png,logo-app.png `
+            src\Programa.cs
+          if ($LASTEXITCODE -ne 0) { throw "Falha na compilacao (csc saiu com $LASTEXITCODE)" }
+          Copy-Item dist\DJ-ROBY-MIX.exe "dist\DJ ROBY MIX 32bit.exe"
+          Get-ChildItem dist | Format-Table Name, Length
+
+      - name: Enviar executaveis (sem assinatura)
+        id: upload-unsigned-artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: dj-roby-mix-windows
+          path: dist/*.exe
+          if-no-files-found: error
+
+  # Assinatura gratuita (SignPath Foundation, programa open source).
+  # DESLIGADO por padrao: so roda em tag v* E com SIGNPATH_ORG_ID definido.
+  # Placeholders a preencher apos a aprovacao (valores vem das variaveis
+  # do repositorio; exemplos comentados ao lado de cada um).
+  sign:
+    name: Assinar (SignPath Foundation)
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v') && vars.SIGNPATH_ORG_ID != ''
+    runs-on: windows-latest
+    steps:
+      - name: Enviar pedido de assinatura ao SignPath
+        uses: signpath/github-action-submit-signing-request@v3
+        with:
+          # Token de API do SignPath (secret do repositorio, nunca no codigo)
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          # ID da organizacao no SignPath (variavel SIGNPATH_ORG_ID)
+          organization-id: ${{ vars.SIGNPATH_ORG_ID }}
+          # Slug do projeto no SignPath, ex.: dj-roby-mix
+          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG }}
+          # Slug da politica de assinatura, ex.: release-signing
+          signing-policy-slug: ${{ vars.SIGNPATH_SIGNING_POLICY_SLUG }}
+          # Slug da configuracao de artefato, ex.: windows-exe
+          # (a configuracao precisa ter <zip-file> na raiz, com os dois
+          # .exe dentro; ver documentacao do SignPath)
+          artifact-configuration-slug: ${{ vars.SIGNPATH_ARTIFACT_CONFIGURATION_SLUG }}
+          github-artifact-id: ${{ needs.build.outputs.artifact-id }}
+          wait-for-completion: true
+          output-artifact-directory: signed
+
+      - name: Enviar executaveis assinados
+        uses: actions/upload-artifact@v4
+        with:
+          name: dj-roby-mix-windows-signed
+          path: signed/*.exe
+          if-no-files-found: error
+
+  release:
+    name: Publicar release
+    needs: [build, sign]
+    # Roda em tag v* mesmo com a assinatura desligada (job sign pulado);
+    # se a assinatura estiver ligada e falhar, a release nao sai.
+    if: >-
+      always() && startsWith(github.ref, 'refs/tags/v') &&
+      needs.build.result == 'success' &&
+      (needs.sign.result == 'success' || needs.sign.result == 'skipped')
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Baixar executaveis assinados (se houver)
+        if: needs.sign.result == 'success'
+        uses: actions/download-artifact@v4
+        with:
+          name: dj-roby-mix-windows-signed
+          path: dist
+
+      - name: Baixar executaveis sem assinatura
+        if: needs.sign.result == 'skipped'
+        uses: actions/download-artifact@v4
+        with:
+          name: dj-roby-mix-windows
+          path: dist
+
+      - name: Criar/atualizar a release no GitHub
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $tag = "${{ github.ref_name }}"
+          $arquivos = Get-ChildItem dist\*.exe | ForEach-Object { $_.FullName }
+          gh release view $tag --repo "${{ github.repository }}" *> $null
+          if ($LASTEXITCODE -eq 0) {
+            gh release upload $tag $arquivos --clobber --repo "${{ github.repository }}"
+          } else {
+            gh release create $tag $arquivos --repo "${{ github.repository }}" `
+              --title "DJ ROBY MIX $tag" `
+              --notes "DJ ROBY MIX (PC) $tag - App By Lubertomzk. Baixe o DJ-ROBY-MIX.exe (ou a copia 32bit para PC antigo) e abra: nao instala nada. Requer .NET Framework 4.0+."
+          }

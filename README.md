@@ -104,21 +104,24 @@ A **Radio DJ Roby Streaming online 24HR's** também tem app Android, grátis e l
 - 📻 Rádio ao vivo 24h, abrindo direto na rádio
 - 🎵 Suas músicas do celular, com capa/thumb do arquivo
 - 🌈 Espectro colorido leve na batida
+- 🎚️ Equalizador FX no menu dos 3 pauzinhos (grave, clareza, surround, impulso e ganho)
 - 🔒 Continua tocando em segundo plano e com a tela bloqueada
-- 🪶 APK de só **456.485 bytes (~446 KB)** · Android 10+
+- 🪶 APK de só **464.677 bytes (~454 KB)** · Android 10+
 
 👉 **[Guia Android completa](GUIA-ANDROID.md)** — como baixar, instalar, atualizar por cima sem perder nada, permissões explicadas e segurança.
 
 ### 🛡️ Segurança
 
-App livre/grátis, sem anúncios e sem coleta de dados. Código aberto neste repositório.
+App livre/grátis e seguro, sem anúncios e sem coleta de dados. Código aberto neste repositório. **Verificado no VirusTotal em 29/12/2026: 0/67 — nenhum antivírus detectou ameaça.**
 
-- **Versão:** 1.4
-- **Tamanho do APK:** 456.485 bytes
-- **SHA-256:** `c131db3d0e969b80391787f2d174aeadc5b35524752048c51aeb150bfb12867f`
-- **Conferir no VirusTotal:** https://www.virustotal.com/gui/file/c131db3d0e969b80391787f2d174aeadc5b35524752048c51aeb150bfb12867f
+- **Versão:** 1.5
+- **Tamanho do APK:** 464.677 bytes
+- **SHA-256:** `e8b1ec0d93c5ebf435094443da8a20de7e4f2603efa6f11a435c027e65ea5900`
+- **Conferir no VirusTotal:** https://www.virustotal.com/gui/file/e8b1ec0d93c5ebf435094443da8a20de7e4f2603efa6f11a435c027e65ea5900
 
-<!-- PRINT VIRUSTOTAL: colar aqui a imagem do resultado depois do upload aprovado -->
+![Resultado do VirusTotal — DJ ROBY MIX v1.5: 0/67](https://lubertomzk.neocities.org/guia-android/assets/virustotal-dj-roby-mix.png)
+
+[Relatório completo no VirusTotal](https://www.virustotal.com/gui/file/e8b1ec0d93c5ebf435094443da8a20de7e4f2603efa6f11a435c027e65ea5900)
 
 > Baixe só dos links oficiais e confira se o tamanho e o SHA-256 batem com os acima.
 

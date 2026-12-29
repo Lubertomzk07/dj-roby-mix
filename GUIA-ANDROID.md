@@ -7,7 +7,7 @@ Requisito para os dois: **Android 10 ou mais novo**.
 
 ---
 
-## 🎧 DJ ROBY MIX — Android (v1.4) ⭐ DESTAQUE
+## 🎧 DJ ROBY MIX — Android (v1.5) ⭐ DESTAQUE
 
 ![Prévia do DJ ROBY MIX](https://lubertomzk.neocities.org/guia-android/assets/previa-dj-roby-mix.jpg)
 
@@ -20,18 +20,21 @@ Requisito para os dois: **Android 10 ou mais novo**.
 - ⏻ Botão **Sair** que encerra de verdade
 - 🎮 **Abertura estilo jogo** com a logo do app e a logo **App By Lubertomzk**
 - ⬇️ Item **Baixar músicas MP3** no menu (remixes do Lubertomzk em breve)
-- 🪶 **Leve: APK de 456.485 bytes (~446 KB)**
+- 🎚️ **Equalizador FX** no menu dos 3 pauzinhos — curva arrastável, grave, clareza, surround, impulso e ganho pra aumentar o som
+- 🪶 **Leve: APK de 464.677 bytes (~454 KB)**
 
 **Download:** `DJ-ROBY-MIX.zip` (APK dentro) — [código aberto no GitHub](https://github.com/Lubertomzk07/dj-roby-mix)
 
 | Item | Valor |
 |---|---|
-| Versão | 1.4 |
-| Tamanho do APK | 456.485 bytes (~446 KB) |
-| SHA-256 | `c131db3d0e969b80391787f2d174aeadc5b35524752048c51aeb150bfb12867f` |
-| Conferir no VirusTotal | https://www.virustotal.com/gui/file/c131db3d0e969b80391787f2d174aeadc5b35524752048c51aeb150bfb12867f |
+| Versão | 1.5 |
+| Tamanho do APK | 464.677 bytes (~454 KB) |
+| SHA-256 | `e8b1ec0d93c5ebf435094443da8a20de7e4f2603efa6f11a435c027e65ea5900` |
+| Conferir no VirusTotal | https://www.virustotal.com/gui/file/e8b1ec0d93c5ebf435094443da8a20de7e4f2603efa6f11a435c027e65ea5900 |
 
-<!-- PRINT VIRUSTOTAL DJ ROBY MIX: colar aqui a imagem do resultado depois do upload aprovado -->
+**🛡️ VirusTotal: 0/67 — nenhum antivírus detectou ameaça** (verificado em 29/12/2026). [Relatório completo](https://www.virustotal.com/gui/file/e8b1ec0d93c5ebf435094443da8a20de7e4f2603efa6f11a435c027e65ea5900)
+
+![Resultado do VirusTotal — DJ ROBY MIX v1.5: 0/67](https://lubertomzk.neocities.org/guia-android/assets/virustotal-dj-roby-mix.png)
 
 ---
 
@@ -57,7 +60,9 @@ Sua **biblioteca pessoal de filmes, séries e realitys**:
 | SHA-256 | `5371d8935060ff0b5cd5c6193bcdc600c25b473157e82947994932cfd0878346` |
 | Conferir no VirusTotal | https://www.virustotal.com/gui/file/5371d8935060ff0b5cd5c6193bcdc600c25b473157e82947994932cfd0878346 |
 
-<!-- PRINT VIRUSTOTAL MEUS FILMES: colar aqui a imagem do resultado depois do upload aprovado -->
+**🛡️ VirusTotal: 0/65 — nenhum antivírus detectou ameaça** (verificado em 29/12/2026). [Relatório completo](https://www.virustotal.com/gui/file/5371d8935060ff0b5cd5c6193bcdc600c25b473157e82947994932cfd0878346)
+
+![Resultado do VirusTotal — Meus Filmes v1.8.1: 0/65](https://lubertomzk.neocities.org/guia-android/assets/virustotal-meus-filmes.png)
 
 ---
 
@@ -109,9 +114,8 @@ Só isso. Sua biblioteca fica **salva no seu aparelho**, sem conta e sem nuvem. 
 - ✅ **Grátis**, sem anúncios e **sem coleta de dados**
 - ✅ **Código do DJ ROBY MIX aberto** no GitHub: https://github.com/Lubertomzk07/dj-roby-mix — qualquer pessoa pode olhar como ele funciona
 - ✅ Permissões listadas acima, todas com motivo claro
-- ✅ **Confira você mesmo no VirusTotal** pelos links de cada app (busca pelo SHA-256 do arquivo exato). Se o arquivo ainda não tiver sido analisado lá, o link mostra que não há resultado ainda — nesse caso, o print entra aqui depois da análise.
-
-<!-- PRINTS DO VIRUSTOTAL: espaço reservado — DJ ROBY MIX e Meus Filmes, após upload aprovado pelo Lubertomzk -->
+- ✅ **Verificado no VirusTotal em 29/12/2026: DJ ROBY MIX v1.5 — 0/67 · Meus Filmes v1.8.1 — 0/65.** Nenhum antivírus detectou ameaça nos dois apps. App livre/grátis e seguro.
+- ✅ **Confira você mesmo** pelos links de relatório de cada app acima (análise do arquivo exato, pelo SHA-256).
 
 > ⚠️ Baixe **só dos links oficiais** (este site / repositório do Lubertomzk) e confira se o **tamanho e o SHA-256** batem com os desta guia. Se não bater, não é o arquivo oficial.
 

@@ -96,3 +96,30 @@ e só são assinados binários gerados do próprio código deste projeto.
 ## Crédito
 
 **App By Lubertomzk** — Radio DJ Roby Streaming online 24HR's.
+
+## 📱 App Android — DJ ROBY MIX
+
+A **Radio DJ Roby Streaming online 24HR's** também tem app Android, grátis e leve:
+
+- 📻 Rádio ao vivo 24h, abrindo direto na rádio
+- 🎵 Suas músicas do celular, com capa/thumb do arquivo
+- 🌈 Espectro colorido leve na batida
+- 🔒 Continua tocando em segundo plano e com a tela bloqueada
+- 🪶 APK de só **456.485 bytes (~446 KB)** · Android 10+
+
+👉 **[Guia Android completa](GUIA-ANDROID.md)** — como baixar, instalar, atualizar por cima sem perder nada, permissões explicadas e segurança.
+
+### 🛡️ Segurança
+
+App livre/grátis, sem anúncios e sem coleta de dados. Código aberto neste repositório.
+
+- **Versão:** 1.4
+- **Tamanho do APK:** 456.485 bytes
+- **SHA-256:** `c131db3d0e969b80391787f2d174aeadc5b35524752048c51aeb150bfb12867f`
+- **Conferir no VirusTotal:** https://www.virustotal.com/gui/file/c131db3d0e969b80391787f2d174aeadc5b35524752048c51aeb150bfb12867f
+
+<!-- PRINT VIRUSTOTAL: colar aqui a imagem do resultado depois do upload aprovado -->
+
+> Baixe só dos links oficiais e confira se o tamanho e o SHA-256 batem com os acima.
+
+**App By Lubertomzk**

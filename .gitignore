@@ -1,0 +1,14 @@
+# Saida de compilacao (o exe oficial vem das Releases / GitHub Actions)
+dist/
+*.exe
+bin/
+obj/
+
+# Visual Studio / editores
+.vs/
+*.user
+*.suo
+
+# Windows
+Thumbs.db
+Desktop.ini
